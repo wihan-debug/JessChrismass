@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Merry Christmas, Jess</title>
-  <meta name="description" content="A little Christmas gift full of hugs, kisses, and cozy wishes, made with love for Jess." />
+  <meta name="description" content="Unfold a 3D blooming Christmas rose-box full of hugs, kisses, and cozy wishes, made with love for Jess." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='26' width='44' height='30' rx='6' fill='%23b9333e'/%3E%3Crect x='6' y='19' width='52' height='12' rx='4' fill='%23cf4551'/%3E%3Crect x='27' y='19' width='10' height='37' fill='%23f2d28b'/%3E%3Cpath d='M32 20c-8-12-20-8-15 0h15zm0 0c8-12 20-8 15 0H32z' fill='%23f2d28b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,120 +16,329 @@
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <canvas id="burstCanvas" aria-hidden="true"></canvas>
 
-  <!-- Twinkling fairy lights across the top -->
-  <div class="fairy-lights" aria-hidden="true">
-    <svg class="fairy-wire" viewBox="0 0 1200 72" preserveAspectRatio="none">
-      <path d="M-10,12 Q150,62 300,18 T600,20 T900,18 T1210,14" fill="none" stroke="rgba(255,244,219,0.28)" stroke-width="2" />
-    </svg>
-    <div class="bulbs" id="fairyBulbs"></div>
-  </div>
-
-  <!-- Floating top-right controls -->
-  <div class="top-controls">
-    <button class="pill-control" id="soundToggle" type="button" aria-pressed="false" title="Toggle cozy music box chimes">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 18V5l12-2v13"></path>
-        <circle cx="6" cy="18" r="3"></circle>
-        <circle cx="18" cy="16" r="3"></circle>
-      </svg>
-      <span id="soundLabel">Chimes Off</span>
-    </button>
-    <button class="pill-control" id="snowToggle" type="button" aria-pressed="true" title="Toggle snowfall">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="2" x2="12" y2="22"></line>
-        <line x1="2" y1="12" x2="22" y2="12"></line>
-        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-        <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
-      </svg>
-      <span id="snowLabel">Snow On</span>
-    </button>
-  </div>
-
-  <main class="page">
-    <!-- Hero Section -->
-    <header class="hero" id="top">
-      <div class="mistletoe-badge" aria-hidden="true">
-        <svg viewBox="0 0 120 54" class="mistletoe-svg">
-          <path d="M60 12 C48 2, 26 8, 18 28 C34 32, 48 24, 60 12 Z" fill="#4f7c5e" />
-          <path d="M60 12 C72 2, 94 8, 102 28 C86 32, 72 24, 60 12 Z" fill="#3f6c50" />
-          <path d="M60 12 C52 24, 42 34, 34 44 C48 44, 58 32, 60 12 Z" fill="#5e8d6c" />
-          <path d="M60 12 C68 24, 78 34, 86 44 C72 44, 62 32, 60 12 Z" fill="#4d7b5c" />
-          <circle cx="60" cy="18" r="5" fill="#d94954" />
-          <circle cx="52" cy="24" r="4.5" fill="#c23642" />
-          <circle cx="68" cy="24" r="4.5" fill="#e05c66" />
-          <path d="M52 10 L60 14 L68 10" stroke="#f3d48f" stroke-width="2" fill="none" stroke-linecap="round" />
+  <!-- Minimal top bar -->
+  <header class="hud-top">
+    <div class="hud-counters" aria-label="Collected hugs and kisses">
+      <div class="hud-pill" id="hugPill">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21s-7-4.5-9.2-8.7C1 8.9 3 5 6.8 5c2.1 0 3.7 1.1 5.2 2.9C13.5 6.1 15.1 5 17.2 5 21 5 23 8.9 21.2 12.3 19 16.5 12 21 12 21z"/>
         </svg>
+        <span><strong id="hugCount">0</strong> hugs</span>
+      </div>
+      <div class="hud-pill kiss" id="kissPill">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 6c-2.2 0-3.5 1.8-5.5 2.5C4.5 9.2 3 9 2 10.5c1.5 1 3 1.5 4.8 1.5 2 0 3.5-.6 5.2-1.8 1.7 1.2 3.2 1.8 5.2 1.8 1.8 0 3.3-.5 4.8-1.5-1-1.5-2.5-1.3-4.5-2-2-.7-3.3-2.5-5.5-2.5zM3.2 12.2c1.6 3.5 4.9 6.3 8.8 6.3s7.2-2.8 8.8-6.3c-1.3.7-2.6 1-4.1 1-1.9 0-3.3-.5-4.7-1.4-1.4.9-2.8 1.4-4.7 1.4-1.5 0-2.8-.3-4.1-1z"/>
+        </svg>
+        <span><strong id="kissCount">0</strong> kisses</span>
+      </div>
+    </div>
+
+    <div class="hud-controls">
+      <button class="pill-control" id="soundToggle" type="button" aria-pressed="false" title="Toggle music box chimes">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span id="soundLabel">Chimes Off</span>
+      </button>
+      <button class="pill-control" id="snowToggle" type="button" aria-pressed="true" title="Toggle snowfall">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="2" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+        </svg>
+        <span id="snowLabel">Snow On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Right-side chapter indicator dots -->
+  <nav class="chapter-rail" id="chapterRail" aria-label="Unfolding layers">
+    <button class="chapter-dot active" data-target="0" type="button" aria-label="Layer 1: Wrapped Box"><span>Box</span></button>
+    <button class="chapter-dot" data-target="0.25" type="button" aria-label="Layer 2: Hugs"><span>Hugs</span></button>
+    <button class="chapter-dot" data-target="0.5" type="button" aria-label="Layer 3: Kisses"><span>Kisses</span></button>
+    <button class="chapter-dot" data-target="0.74" type="button" aria-label="Layer 4: Cozy Pass"><span>Cozy</span></button>
+    <button class="chapter-dot" data-target="0.98" type="button" aria-label="Layer 5: Rose Core"><span>Rose</span></button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- 1. TOP-DOWN 3D UNFOLDING ROSE-BOX CAMERA DIVE             -->
+  <!-- ========================================================= -->
+  <section class="dive-track" id="diveTrack" aria-label="Unfolding Christmas rose box">
+    <div class="dive-viewport">
+      <!-- Warm glowing depth background that brightens as we dive deeper -->
+      <div class="depth-glow" id="depthGlow" aria-hidden="true"></div>
+      <div class="depth-vignette" aria-hidden="true"></div>
+
+      <!-- Subtle floating title shown on opening frame -->
+      <div class="stage-caption" id="stageCaption">
+        <p class="eyebrow">A Christmas surprise, layer by layer</p>
+        <h1>For <span class="recipient-name" id="recipientName">Jess</span></h1>
+        <p class="caption-sub" id="captionSub">Look inside &mdash; every flap blooms deeper into something I love about you.</p>
       </div>
 
-      <p class="eyebrow">A cozy little Christmas surprise</p>
-      <h1 class="hero-title">
-        Merry Christmas, <span class="recipient-name" id="recipientName">Jess</span>
-      </h1>
-      <p class="hero-subtitle">
-        I couldn't fit all the hugs, kisses, and warmth I want to give you inside one box &mdash;
-        so I wrapped them up right here under our little tree.
-      </p>
+      <!-- 3D nested box-to-rose camera stage -->
+      <div class="camera-stage" id="cameraStage">
 
-      <div class="stats-bar" aria-label="Collected hugs and kisses">
-        <div class="stat-pill">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 21s-7-4.5-9.2-8.7C1 8.9 3 5 6.8 5c2.1 0 3.7 1.1 5.2 2.9C13.5 6.1 15.1 5 17.2 5 21 5 23 8.9 21.2 12.3 19 16.5 12 21 12 21z"/>
-          </svg>
-          <span><strong id="hugCount">0</strong> hugs</span>
-        </div>
-        <div class="stat-pill kiss-pill">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 6c-2.2 0-3.5 1.8-5.5 2.5C4.5 9.2 3 9 2 10.5c1.5 1 3 1.5 4.8 1.5 2 0 3.5-.6 5.2-1.8 1.7 1.2 3.2 1.8 5.2 1.8 1.8 0 3.3-.5 4.8-1.5-1-1.5-2.5-1.3-4.5-2-2-.7-3.3-2.5-5.5-2.5zM3.2 12.2c1.6 3.5 4.9 6.3 8.8 6.3s7.2-2.8 8.8-6.3c-1.3.7-2.6 1-4.1 1-1.9 0-3.3-.5-4.7-1.4-1.4.9-2.8 1.4-4.7 1.4-1.5 0-2.8-.3-4.1-1z"/>
-          </svg>
-          <span><strong id="kissCount">0</strong> kisses</span>
-        </div>
-        <div class="stat-pill gift-pill">
-          <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="9" width="18" height="12" rx="2"></rect>
-            <path d="M12 9v12M3 13h18M12 9c-2.5-4-6-3-5.5 0H12zm0 0c2.5-4 6-3 5.5 0H12z"></path>
-          </svg>
-          <span><strong id="unwrappedCount">0</strong> / <span id="totalGifts">6</span> gifts</span>
-        </div>
-      </div>
-
-      <div class="hero-actions">
-        <a href="#presents" class="btn btn-primary">
-          Unwrap Your Presents
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M5 12l7 7 7-7"></path>
-          </svg>
-        </a>
-        <a href="#love-jar" class="btn btn-ghost">Send a Hug Now</a>
-      </div>
-    </header>
-
-    <!-- Presents Section -->
-    <section class="section" id="presents" aria-labelledby="presents-heading">
-      <div class="section-head">
-        <p class="section-kicker">Under the tree</p>
-        <h2 id="presents-heading">Tap a present to unwrap it</h2>
-        <p class="section-sub">Every single box has something sweet waiting inside just for you.</p>
-        <div class="progress-wrap" aria-hidden="true">
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
+        <!-- LAYER 0: OUTER CHRISTMAS BOX (4 crisp hinged flaps + velvet ribbon & bow) -->
+        <div class="layer layer-0" id="layer0" data-layer="0">
+          <div class="box-base base-outer"></div>
+          <div class="flap-group">
+            <div class="hinge hinge-top">
+              <div class="flap outer-flap">
+                <div class="face face-front">
+                  <span class="ribbon-strip vertical"></span>
+                  <span class="corner-filigree"></span>
+                </div>
+                <div class="face face-inner">
+                  <span class="inner-whisper">Merry Christmas</span>
+                </div>
+              </div>
+            </div>
+            <div class="hinge hinge-right">
+              <div class="flap outer-flap">
+                <div class="face face-front">
+                  <span class="ribbon-strip horizontal"></span>
+                  <span class="corner-filigree"></span>
+                </div>
+                <div class="face face-inner">
+                  <span class="inner-whisper">wrapped with love</span>
+                </div>
+              </div>
+            </div>
+            <div class="hinge hinge-bottom">
+              <div class="flap outer-flap">
+                <div class="face face-front">
+                  <span class="ribbon-strip vertical"></span>
+                  <span class="corner-filigree"></span>
+                </div>
+                <div class="face face-inner">
+                  <span class="inner-whisper">just for you</span>
+                </div>
+              </div>
+            </div>
+            <div class="hinge hinge-left">
+              <div class="flap outer-flap">
+                <div class="face face-front">
+                  <span class="ribbon-strip horizontal"></span>
+                  <span class="corner-filigree"></span>
+                </div>
+                <div class="face face-inner">
+                  <span class="inner-whisper">my favorite Jess</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <span class="progress-caption" id="progressCaption">0 of 6 unwrapped</span>
+
+          <!-- Center velvet ribbon bow & gift tag that rises toward the camera as flaps open -->
+          <div class="box-crown" id="boxCrown">
+            <div class="crown-ribbon-v"></div>
+            <div class="crown-ribbon-h"></div>
+            <div class="crown-bow">
+              <span class="c-loop l1"></span>
+              <span class="c-loop l2"></span>
+              <span class="c-loop l3"></span>
+              <span class="c-loop l4"></span>
+              <span class="c-knot"></span>
+            </div>
+            <div class="crown-tag">For Jess</div>
+          </div>
+        </div>
+
+        <!-- LAYER 1: HUG CHAMBER (4 wide cream & berry satin flaps) -->
+        <div class="layer layer-1" id="layer1" data-layer="1">
+          <div class="box-base base-cream">
+            <div class="chamber-content" id="chamber1">
+              <span class="chamber-kicker">Layer One</span>
+              <div class="chamber-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" fill="#fdebe9"/>
+                  <path d="M32 50S13 38 13 24.5C13 18 18 13.5 23.5 13.5c3.5 0 6.5 2 8.5 5 2-3 5-5 8.5-5C46 13.5 51 18 51 24.5 51 38 32 50 32 50Z" fill="#c73c48"/>
+                  <path d="M22 22c-3 0-4.5 2.4-4.5 4.5" stroke="#ffd8d8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h2>One Giant Bear Hug</h2>
+              <p>The tight, warm kind that makes the whole world quiet down.</p>
+              <button class="chamber-btn" data-action="hug" type="button">Squeeze Tighter (+1)</button>
+            </div>
+          </div>
+
+          <div class="flap-group">
+            <div class="hinge hinge-top">
+              <div class="flap petal-wide">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">warmest arms</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-right">
+              <div class="flap petal-wide">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">hold me close</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-bottom">
+              <div class="flap petal-wide">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">never letting go</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-left">
+              <div class="flap petal-wide">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">safe with me</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 2: KISS CHAMBER (4 blush-rose sculpted petals) -->
+        <div class="layer layer-2" id="layer2" data-layer="2">
+          <div class="box-base base-blush">
+            <div class="chamber-content" id="chamber2">
+              <span class="chamber-kicker">Layer Two</span>
+              <div class="chamber-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="28" fill="#fdeef2"/>
+                  <path d="M32 22c-5 0-8 4.2-13 5.8-4 1.3-7.5 1-9.5 4.2 3.3 2.5 7 3.8 11.4 3.8 4.7 0 8.2-1.4 11.1-4.1 2.9 2.7 6.4 4.1 11.1 4.1 4.4 0 8.1-1.3 11.4-3.8-2-3.2-5.5-2.9-9.5-4.2C40 26.2 37 22 32 22Z" fill="#d94558"/>
+                  <path d="M12.5 34.5C16.2 42.5 23.4 48 32 48s15.8-5.5 19.5-13.5c-3 1.6-6 2.3-9.5 2.3-4.3 0-7.5-1.1-10-3.1-2.5 2-5.7 3.1-10 3.1-3.5 0-6.5-.7-9.5-2.3Z" fill="#b9333e"/>
+                </svg>
+              </div>
+              <h2>100 Soft Kisses</h2>
+              <p>Forehead kisses, sneaky cheek kisses, and sweet nose boops.</p>
+              <button class="chamber-btn kiss" data-action="kiss" type="button">Steal a Kiss (+1)</button>
+            </div>
+          </div>
+
+          <div class="flap-group">
+            <div class="hinge hinge-top">
+              <div class="flap petal-blush">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">forehead kisses</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-right">
+              <div class="flap petal-blush">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">cheek kisses</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-bottom">
+              <div class="flap petal-blush">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">under mistletoe</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-left">
+              <div class="flap petal-blush">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">muah &amp; again</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 3: COZY NIGHT & MISTLETOE CHAMBER (pine & gold petals) -->
+        <div class="layer layer-3" id="layer3" data-layer="3">
+          <div class="box-base base-gold">
+            <div class="chamber-content" id="chamber3">
+              <span class="chamber-kicker">Layer Three</span>
+              <div class="chamber-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M32 16C24 6 10 12 8 28c10 4 18-1 24-12Z" fill="#4e8065"/>
+                  <path d="M32 16c8-10 22-4 24 12-10 4-18-1-24-12Z" fill="#355e47"/>
+                  <path d="M32 16c-5 12-9 22-14 30 9 2 15-8 14-30Z" fill="#639678"/>
+                  <path d="M32 16c5 12 9 22 14 30-9 2-15-8-14-30Z" fill="#467559"/>
+                  <circle cx="32" cy="24" r="5" fill="#cf4551"/>
+                  <circle cx="24" cy="31" r="4.5" fill="#b9333e"/>
+                  <circle cx="40" cy="31" r="4.5" fill="#e05c66"/>
+                </svg>
+              </div>
+              <h2>Cozy Nights Together</h2>
+              <p>Hot cocoa, fairy lights, warm hands tucked into my pocket.</p>
+              <button class="chamber-btn gold" data-action="both" type="button">Claim Both (+1/+1)</button>
+            </div>
+          </div>
+
+          <div class="flap-group">
+            <div class="hinge hinge-top">
+              <div class="flap petal-rose-mid">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">hot cocoa</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-right">
+              <div class="flap petal-rose-mid">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">fairy lights</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-bottom">
+              <div class="flap petal-rose-mid">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">warm hands</span></div>
+              </div>
+            </div>
+            <div class="hinge hinge-left">
+              <div class="flap petal-rose-mid">
+                <div class="face face-front"></div>
+                <div class="face face-inner"><span class="inner-whisper">cuddle nights</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAYER 4: THE BLOOMING CRIMSON ROSE CORE (8 radial unfolding rose petals) -->
+        <div class="layer layer-4" id="layer4" data-layer="4">
+          <div class="rose-core-glow" aria-hidden="true"></div>
+          <div class="rose-heart-card" id="chamber4">
+            <span class="chamber-kicker gold-kicker">Heart of the Rose</span>
+            <h2 id="coreTitle">It’s Always You, Jess</h2>
+            <p>Every layer unfolds back to the exact same gift &mdash; all my love, hugs, and kisses, all year long.</p>
+            <div class="core-actions">
+              <a href="#extras" class="chamber-btn">Open Your Letter &amp; Coupons</a>
+              <button class="chamber-btn subtle" id="rewrapTopBtn" type="button">Fold It Back Up</button>
+            </div>
+          </div>
+
+          <!-- 8 overlapping radial rose petals that bloom outward in 3D -->
+          <div class="rose-petals-ring ring-outer" aria-hidden="true">
+            <div class="rose-petal-pivot" style="--ang: 0deg"><div class="rose-petal rp-outer"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 90deg"><div class="rose-petal rp-outer"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 180deg"><div class="rose-petal rp-outer"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 270deg"><div class="rose-petal rp-outer"></div></div>
+          </div>
+          <div class="rose-petals-ring ring-inner" aria-hidden="true">
+            <div class="rose-petal-pivot" style="--ang: 45deg"><div class="rose-petal rp-inner"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 135deg"><div class="rose-petal rp-inner"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 225deg"><div class="rose-petal rp-inner"></div></div>
+            <div class="rose-petal-pivot" style="--ang: 315deg"><div class="rose-petal rp-inner"></div></div>
+          </div>
         </div>
       </div>
 
-      <div class="gifts-grid" id="giftsGrid"></div>
-
-      <div class="bonus-banner" id="bonusBanner" hidden>
-        <div class="bonus-sparkle" aria-hidden="true">✦</div>
-        <div>
-          <h3>You unwrapped every single present!</h3>
-          <p>As a bonus: an infinite supply of hugs, forehead kisses, and warm hands whenever yours get cold.</p>
+      <!-- Bottom interactive dive bar -->
+      <div class="dive-controls" id="diveControls">
+        <div class="progress-line" aria-hidden="true">
+          <div class="progress-line-fill" id="diveProgressFill"></div>
         </div>
-        <button class="btn btn-gold" id="claimBonusBtn" type="button">Shower Me in Love</button>
+        <div class="dive-bar-row">
+          <span class="dive-hint" id="diveHint">Scroll down to unfold</span>
+          <div class="dive-btns">
+            <button class="mini-btn" id="autoBloomBtn" type="button" aria-pressed="false">Auto-Bloom</button>
+            <button class="mini-btn primary" id="nextLayerBtn" type="button">Unfold Next →</button>
+          </div>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Interactive Hug & Kiss Station -->
+  <!-- ========================================================= -->
+  <!-- 2. KEEPSAKES BELOW THE ROSE: JAR, COUPONS & LETTER        -->
+  <!-- ========================================================= -->
+  <main class="extras-page" id="extras">
+    <!-- Interactive Hug & Kiss Jar -->
     <section class="section" id="love-jar" aria-labelledby="jar-heading">
       <div class="section-head">
         <p class="section-kicker">Whenever you miss me</p>
@@ -138,23 +347,21 @@
       </div>
 
       <div class="jar-card">
-        <div class="jar-visual">
-          <div class="cozy-orb" id="cozyOrb" aria-live="polite">
-            <svg viewBox="0 0 120 120" class="orb-icon" id="orbIcon" aria-hidden="true">
-              <defs>
-                <radialGradient id="warmGlow" cx="50%" cy="45%" r="55%">
-                  <stop offset="0%" stop-color="#ffe7b5" />
-                  <stop offset="65%" stop-color="#e5938a" />
-                  <stop offset="100%" stop-color="#b9333e" />
-                </radialGradient>
-              </defs>
-              <circle cx="60" cy="60" r="46" fill="url(#warmGlow)" opacity="0.22" />
-              <path d="M60 91 C60 91 25 69 25 45 C25 32 36 24 47 24 C53 24 58 28 60 33 C62 28 67 24 73 24 C84 24 95 32 95 45 C95 69 60 91 60 91 Z" fill="#cf4551" />
-              <path d="M44 37 C38 37 35 42 35 46" stroke="#ffd8d8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8" />
-            </svg>
-            <div class="orb-message" id="orbMessage">Ready to squeeze you tight!</div>
-            <div class="orb-sub" id="orbSub">Pick a hug, steal a kiss, or pull a sweet note.</div>
-          </div>
+        <div class="cozy-orb" id="cozyOrb" aria-live="polite">
+          <svg viewBox="0 0 120 120" class="orb-icon" aria-hidden="true">
+            <defs>
+              <radialGradient id="warmGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#ffe7b5" />
+                <stop offset="65%" stop-color="#e5938a" />
+                <stop offset="100%" stop-color="#b9333e" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="46" fill="url(#warmGlow)" opacity="0.22" />
+            <path d="M60 91 C60 91 25 69 25 45 C25 32 36 24 47 24 C53 24 58 28 60 33 C62 28 67 24 73 24 C84 24 95 32 95 45 C95 69 60 91 60 91 Z" fill="#cf4551" />
+            <path d="M44 37 C38 37 35 42 35 46" stroke="#ffd8d8" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8" />
+          </svg>
+          <div class="orb-message" id="orbMessage">Ready to squeeze you tight!</div>
+          <div class="orb-sub" id="orbSub">Pick a hug, steal a kiss, or pull a sweet note.</div>
         </div>
 
         <div class="jar-buttons">
@@ -201,7 +408,7 @@
       <div class="section-head">
         <p class="section-kicker">No expiration date</p>
         <h2 id="coupons-heading">Your Christmas coupon book</h2>
-        <p class="section-sub">Tap any coupon to claim it &mdash; send me a screenshot and I'll make it happen.</p>
+        <p class="section-sub">Tap any coupon to claim it &mdash; send me a screenshot and I’ll make it happen.</p>
       </div>
 
       <div class="coupons-grid" id="couponsGrid"></div>
@@ -241,42 +448,10 @@
   </main>
 
   <footer class="footer">
-    <p class="footer-love">Made with endless hugs, sweet kisses &amp; warm cocoa for <span id="footerName">Jess</span></p>
-    <p class="footer-meta">Christmas &bull; <button class="link-reset" id="resetBtn" type="button">Re-wrap all presents</button></p>
+    <p class="footer-love">Made with endless hugs, sweet kisses &amp; blooming petals for <span id="footerName">Jess</span></p>
+    <p class="footer-meta">Christmas &bull; <button class="link-reset" id="resetBtn" type="button">Reset &amp; re-wrap everything</button></p>
   </footer>
 
-  <!-- Gift Reveal Modal -->
-  <div class="modal-backdrop" id="giftModal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close gift card">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <path d="M18 6L6 18M6 6l12 12"></path>
-        </svg>
-      </button>
-      <div class="modal-ribbon" id="modalTag">For Jess</div>
-      <div class="modal-art" id="modalArt" aria-hidden="true"></div>
-      <h3 class="modal-title" id="modalTitle"></h3>
-      <p class="modal-text" id="modalText"></p>
-
-      <!-- Special mini-deck for the "Reasons" gift -->
-      <div class="reasons-deck" id="reasonsDeck" hidden>
-        <p class="reason-card" id="reasonCardText"></p>
-        <div class="reason-controls">
-          <span class="reason-count" id="reasonCount">1 / 6</span>
-          <button class="btn btn-small" id="nextReasonBtn" type="button">Next Reason</button>
-        </div>
-      </div>
-
-      <div class="modal-reward" id="modalReward"></div>
-
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="modalActionBtn" type="button">Claim This Gift</button>
-        <button class="btn btn-ghost-dark" id="modalDoneBtn" type="button">Keep Unwrapping</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cute floating toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
